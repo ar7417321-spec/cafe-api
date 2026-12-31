@@ -18,7 +18,7 @@ branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
-    op.add_column('cafes', sa.Column('disponible', sa.Boolean(), server_default=sa.text('1'), nullable=False))
+    op.add_column('cafes', sa.Column('disponible', sa.Boolean(), server_default=sa.true(), nullable=False))
 
 
 def downgrade() -> None:
