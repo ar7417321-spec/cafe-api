@@ -10,7 +10,7 @@ URL_BASE_DATOS = os.getenv("DATABASE_URL", "sqlite:///./cafe.db")
 if URL_BASE_DATOS.startswith("postgres://"):
     URL_BASE_DATOS = URL_BASE_DATOS.replace("postgres://", "postgresql+psycopg://", 1)
 elif URL_BASE_DATOS.startswith("postgresql://"):
-    URL_BASE_DATOS = URL_BASE_DATOS.repalce("postgresql://", "postgresql+psycopg://", 1)
+    URL_BASE_DATOS = URL_BASE_DATOS.replace("postgresql://", "postgresql+psycopg://", 1)
 
 engine = create_engine(URL_BASE_DATOS, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
