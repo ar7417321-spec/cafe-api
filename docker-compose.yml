@@ -1,0 +1,19 @@
+services: 
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: cafedb
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:password123@db:5432/cafedb
+      SECRET_KEY: clave_local_docker_secreta
+    depends_on:
+      - db
