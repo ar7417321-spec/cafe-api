@@ -17,7 +17,8 @@
         <h3>1. Acceso Barista</h3>
         <input id="user" placeholder="Usuario" />
         <input id="pass" type="password" placeholder="Contraseña" />
-        <button onclick="registrar()">Iniciar Sesión</button>
+        <button onclick="registrar()">Registrar</button>
+        <button onclick="login()">Iniciar Sesión</button>
         <p id="estado">Sin sesión iniciada</p>
     </div>
 
@@ -25,7 +26,7 @@
         <h3>2. Agregar Café (requiere login)</h3>
         <input id="nombre" placeholder="Ej. Espresso" />
         <input id="precio" type="number" placeholder="Precio" />
-        <button onclick="CrearCafe()">Guardar Café</button>
+        <button onclick="crearCafe()">Guardar Café</button>
     </div>
 
     <div class="card">
@@ -38,7 +39,7 @@
         let token = "";
 
         async function cargarMenu(){
-            const res = await fetch('${API}/items');
+            const res = await fetch(`${API}/items`);
             const cafes = await res.json();
             document.getElementById("lista").innerHTML = cafes
                 .map(c => `<li><b>${c.nombre}</b> - $${c.precio} (Creador ID: ${c.usuario_id ?? "N/A"})</li>`)
