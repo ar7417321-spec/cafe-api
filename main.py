@@ -68,12 +68,14 @@ def iniciar_seson(
 # ---CRUD DE CAFÉS---
 # 1. READ (Leer todos)[publica, cualquiera puede ver el menú]
 @app.get("/items", response_model=list[ItemRespuesta])
-def listar_items(buscar: str | None = None, skip: int = 0, limit: int = 10, db: Session = Depends(obtener_db)):
+def listar_items(
+    buscar: str | None = None, skip: int = 0, limit: int = 10, db: Session = Depends(obtener_db)
+):
     consulta = select(CafeDB)
     if buscar:
-        #ilike busca concidencias sin importar mayúsculas o minusculas
+        # ilike busca concidencias sin importar mayúsculas o minusculas
         consulta = consulta.where(CafeDB.nombre.ilike(f"%{buscar}%"))
-    consulta = consulta.offser(skip).limit(limit)
+    consulta = consulta.offset(skip).limit(limit)
     return db.scalars(select(CafeDB)).all()
 
 
