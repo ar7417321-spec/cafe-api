@@ -31,6 +31,7 @@
 
     <div class="card">
         <h3>3. Carta Actual</h3>
+        <input id="buscador" placeholder="Buscar café..." oninput="cargarMenu()" />
         <ul id="lista"></ul>
     </div>
 
@@ -39,6 +40,10 @@
         let token = "";
 
         async function cargarMenu(){
+            const texto = document.getElementById("buscador").value;
+            const url = texto
+                ? `${API}/items?buscar=${encodeURIComponent(texto)}`
+                : `${API}/items`;
             const res = await fetch(`${API}/items`);
             const cafes = await res.json();
             document.getElementById("lista").innerHTML = cafes
