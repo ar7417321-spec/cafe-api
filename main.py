@@ -1,9 +1,9 @@
 from fastapi import Depends, FastAPI, HTTPException  # Es el framework de la aplicación
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel, ConfigDict  # es la validacion. Esquemas de entrada y salida
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from fastapi.middleware.cors import CORSMiddleware
 
 from auth import crear_token, hashear_password, obtener_usuario_actual, verificar_password
 from database import obtener_db
@@ -11,13 +11,14 @@ from models import CafeDB, UsuarioDB
 
 app = FastAPI()
 
-#---Asignación de usuario_id al crear un café:
+# ---Asignación de usuario_id al crear un café:
 app.add_middleware(
-    CORSMiddleware, 
-    allow_origins=["*"], 
-    allow_methods=["*"], 
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
     allow_headers=["*"],
-    )
+)
+
 
 # ---ESQUEMAS---
 class UsuarioCrear(BaseModel):
@@ -79,7 +80,12 @@ def crear_item(
     usuario_actual: str = Depends(obtener_usuario_actual),
 ):
     usuario = db.scalar(select(UsuarioDB).where(UsuarioDB.username == usuario_actual))
-    nuevo_cafe = CafeDB(nombre=datos.nombre, precio=datos.precio, disponible=datos.disponible, usuario_id=usuario.id,)
+    nuevo_cafe = CafeDB(
+        nombre=datos.nombre,
+        precio=datos.precio,
+        disponible=datos.disponible,
+        usuario_id=usuario.id,
+    )
     db.add(nuevo_cafe)
     db.commit()
     db.refresh(nuevo_cafe)

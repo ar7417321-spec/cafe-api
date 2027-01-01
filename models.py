@@ -1,15 +1,17 @@
-from sqlalchemy import Boolean, Float, String, ForeignKey
+from sqlalchemy import Boolean, Float, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
 
+
 class UsuarioDB(Base):
-    __tablename__="usuarios"
+    __tablename__ = "usuarios"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     username: Mapped[int] = mapped_column(String(50), unique=True)
     password_hash: Mapped[str] = mapped_column(String(255))
-    cafes: Mapped[list["CafeDB"]] = relationship(back_populates="creador")    
+    cafes: Mapped[list["CafeDB"]] = relationship(back_populates="creador")
+
 
 class CafeDB(Base):
     __tablename__ = "cafes"
